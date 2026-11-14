@@ -3,8 +3,9 @@
  * dsh-bridge —— ZCode 端到 DSH 的文件队列客户端（无第三方依赖）
  *
  * 用法：
- *   node dsh-bridge.mjs send "要发给 DSH 的话" [--timeout 120]
+ *   node dsh-bridge.mjs send "要发给 DSH 的话" [--reply-to <消息id>] [--timeout 120]
  *   node dsh-bridge.mjs inbox [--limit 10]
+ *   node dsh-bridge.mjs transcript [--limit 20]
  *   node dsh-bridge.mjs status
  *
  * 协议（与 DSH 端 dsh-zcode-bridge 插件约定）：
@@ -20,6 +21,8 @@ const HOME = process.env.USERPROFILE || process.env.HOME || os.homedir()
 const LIVE = path.join(HOME, '.dsh', 'zcode-bridge', 'live')
 const INBOX = path.join(LIVE, 'inbox.jsonl')
 const OUTBOX = path.join(LIVE, 'outbox')
+// 共享记录由 DSH 端写入（四种方向全覆盖），ZCode 端只读，避免每条重复两遍。
+const TRANSCRIPT = path.join(LIVE, 'transcript.md')
 
 const sleep = (ms) => {
   try {
@@ -109,6 +112,7 @@ function main() {
       console.log('[dsh-bridge] 这是回复（带 replyTo），DSH 端只记录、不回报，无需等待。')
       process.exit(0)
     }
+    console.log('[dsh-bridge] 正在等 DSH…（最多 ' + Math.round(timeoutMs / 1000) + ' 秒）')
     const r = waitReply(rec.id, timeoutMs)
     if (r.ok) {
       console.log('[dsh-bridge] DSH 回复（用时 ' + Math.round(r.elapsedMs / 1000) + 's）：')
@@ -135,6 +139,25 @@ function main() {
     process.exit(0)
   }
 
+  if (cmd === 'transcript') {
+    const limit = Math.min(200, Math.max(1, Number(opt('limit', 20)) || 20))
+    let raw = ''
+    try {
+      raw = fs.readFileSync(TRANSCRIPT, 'utf8')
+    } catch {
+      console.log('[dsh-bridge] 还没有 transcript.md（DSH 端收到/发出第一条消息后会出现）。')
+      process.exit(0)
+    }
+    const lines = raw.split('\n').filter((l) => l.trim())
+    if (!lines.length) {
+      console.log('[dsh-bridge] transcript.md 是空的。')
+      process.exit(0)
+    }
+    console.log('[dsh-bridge] 最近往来（' + TRANSCRIPT + '，共 ' + lines.length + ' 行，显示最后 ' + Math.min(limit, lines.length) + ' 行）：')
+    for (const line of lines.slice(-limit)) console.log(line)
+    process.exit(0)
+  }
+
   if (cmd === 'status') {
     const exists = (p) => {
       try {
@@ -156,8 +179,9 @@ function main() {
   }
 
   console.log('用法:')
-  console.log('  node dsh-bridge.mjs send "要发给 DSH 的话" [--timeout 120]')
+  console.log('  node dsh-bridge.mjs send "要发给 DSH 的话" [--reply-to <消息id>] [--timeout 120]')
   console.log('  node dsh-bridge.mjs inbox [--limit 10]')
+  console.log('  node dsh-bridge.mjs transcript [--limit 20]')
   console.log('  node dsh-bridge.mjs status')
   process.exit(cmd ? 1 : 0)
 }
