@@ -1,0 +1,40 @@
+{
+  "name": "dsh-zcode-bridge",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH ⇄ ZCode 桥：给 DSH 会话一个 zcode_ask 工具，问本机 ZCode 一句话拿回回答；自动发现 ZCode 位置，无需手工配置路径。附 zcode_status 体检与 zcode_refresh 配置同步。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "zcode",
+    "bridge",
+    "agent",
+    "tool"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./lib/*": "./lib/*",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

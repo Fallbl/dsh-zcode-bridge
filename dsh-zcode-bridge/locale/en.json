@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ZCode bridge",
+    "description": "Old bridge rebuilt as tools: zcode_ask sends one prompt to the local ZCode app and returns its answer; zcode_status checks the bridge; zcode_refresh syncs the provider config."
+  }
+}

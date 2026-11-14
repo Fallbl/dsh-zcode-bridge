@@ -1,0 +1,14 @@
+# 运行产物
+outbox/
+inbox.jsonl
+inbox.cursor
+.zcode-hook-seen.json
+
+# 依赖与日志
+node_modules/
+*.log
+*.tmp
+
+# 系统
+.DS_Store
+Thumbs.db

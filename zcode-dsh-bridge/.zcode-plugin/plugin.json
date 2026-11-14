@@ -1,0 +1,10 @@
+{
+  "name": "zcode-dsh-bridge",
+  "version": "0.2.0",
+  "description": "ZCode 端到 DSH（DeepSeek Harness）的通信桥：发消息、等回复、查看 DSH 主动消息，并用 hook 把消息自动注入会话。",
+  "author": {
+    "name": "local"
+  },
+  "skills": "./skills",
+  "hooks": "./hooks/hooks.json"
+}

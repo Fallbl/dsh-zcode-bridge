@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/dsh-inbox-hook.mjs\" --event SessionStart",
+            "timeout": 20,
+            "statusMessage": "检查 DSH 消息"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/dsh-inbox-hook.mjs\" --event UserPromptSubmit",
+            "timeout": 20,
+            "statusMessage": "检查 DSH 消息"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ZCode 桥",
+    "description": "把老桥翻新成工具：zcode_ask 问本机 ZCode 一句话拿回回答，zcode_status 体检，zcode_refresh 同步 provider 配置。"
+  }
+}

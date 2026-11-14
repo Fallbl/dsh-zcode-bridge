@@ -1,0 +1,24 @@
+# ============================================================================
+# dsh-zcode-bridge —— ZCode 桥
+# ============================================================================
+# 这个插件把「dsh → ZCode」那一半做成工具：zcode_ask / zcode_reply /
+# zcode_notify / zcode_status / zcode_refresh。
+# 反方向（ZCode → dsh）由 zcode-dsh-bridge 插件负责，见仓库根目录 README。
+#
+# 路径默认自动发现，一般不需要改：
+#   · bridgeDir   留空 → 自包含到 ~/.dsh/zcode-bridge/bridge/
+#                 填值 → 沿用老的 ask-zcode.cmd 桥目录（兼容模式）
+#   · zcodeCli    留空 → 自动在常见安装位置找 ZCode 的 zcode.cjs
+#   · dataBaseDir 留空 → 自动发现 ZCode 数据根
+# ============================================================================
+
+- insert:
+    - id: dsh-zcode-bridge
+      name: dsh-zcode-bridge
+      config:
+        # 一次调用最多等多少秒
+        timeoutSeconds: 180
+        # 需要兼容老桥时再取消注释并填实际路径：
+        # bridgeDir: ''
+        # dataBaseDir: ''
+        # zcodeCli: ''
