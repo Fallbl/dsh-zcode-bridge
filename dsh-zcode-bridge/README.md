@@ -86,6 +86,28 @@ ZCode 端插件规格见 [`docs/ZCODE-PLUGIN-SPEC.md`](docs/ZCODE-PLUGIN-SPEC.md
 - **看**：`~/.dsh/zcode-bridge/live/bridge-log.jsonl` —— 每次 ask / wake / reply 一行
   （prompt 只记前 120 字，不回传全文）。
 
+## 已知坑：`zcode_ask` 报 429 / 500 get_channel_failed
+
+ZCode CLI 选默认 provider 认的是 `providerOrder`，**不是 `providerConfigRules.providerRules` 的数组顺序**。
+
+如果 ZCode 活配置里 `providerOrder` 把 agnes（`3d770cf3-…`）排在第一位，桥生成的配置会原样继承，
+于是 `zcode_ask` 每次都落到 agnes 免费通道：
+
+```
+500 get_channel_failed
+429 you've reached the API rate limit for free users
+```
+
+自 0.3.1 起，`buildBridgeProviderConfig()` 在生成桥配置时会同时：
+
+1. 把 deepseek 规则排到 `providerRules` 第一位；
+2. 把 `deepseek-v4-flash` 提到该规则的 `modelOrder` / `personalModelIds` 最前；
+3. **把 deepseek 的 `providerId` 提到 `providerOrder` 第一位**（这一步是关键）。
+
+只影响桥自己用的 `zcode-provider.json`，不改 ZCode 的全局默认模型。
+
+老配置已经生成过的，跑一次 `zcode_refresh` 重新生成即可。
+
 ## 边界与安全
 
 - **会启动外部程序**：`zcode_ask` 会以当前用户权限跑 ZCode CLI。装插件 = 授权它干这件事。

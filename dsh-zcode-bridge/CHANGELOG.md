@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 0.3.1 — 2026-11-26
+
+修 `zcode_ask` 落到 agnes 免费通道（429 / 500 get_channel_failed）的问题：
+
+- ZCode CLI 选默认 provider 认 `providerOrder`，不是 `providerRules` 的数组顺序。
+  `buildBridgeProviderConfig()` 之前只调了规则数组，没动 `providerOrder`，于是 agnes
+  仍排第一，每次调用都被限流。
+- 现在生成桥配置时会把 deepseek 的 `providerId` 提到 `providerOrder` 第一位；
+  缺 `providerOrder` 时按规则补全。
+- 仍然只影响桥自己的 `zcode-provider.json`，不改 ZCode 全局默认模型。
+- 测试新增 `providerOrder` 断言（13 项全过）。
+
 ## 0.3.0 — 2026-11-14
 
 双向通信的另一半（ZCode → dsh）：

@@ -82,6 +82,7 @@ node "$script" send "自测：收到请回一句" --timeout 120
 | hook 没注入 | `node` 不在 PATH，或插件没启用 | `node -v` 验证；ZCode 设置 → 插件确认启用 |
 | 两边来回打转 | 回复没带 `replyTo` | 回复一律加 `--reply-to <消息id>` |
 | 找不到 `live` 目录 | 从未跑过任一端的桥 | 先跑一次 `send`，客户端会自动建目录 |
+| `zcode_ask` 报 `429` 或 `500 get_channel_failed` | 桥配置的 `providerOrder` 把 agnes 排在第一位（CLI 认这个顺序） | 升级到 0.3.1 后跑一次 `zcode_refresh` 重新生成桥配置 |
 
 ## 目录结构
 

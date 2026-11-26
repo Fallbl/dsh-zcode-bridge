@@ -144,13 +144,15 @@ check('resolveBridgeState：老桥目录存在就沿用，否则自包含', () =
 })
 
 // ---------- buildBridgeProviderConfig / writeBridgeProviderConfig ----------
-check('buildBridgeProviderConfig：deepseek 排第一、flash 排第一、不改入参', () => {
+check('buildBridgeProviderConfig：deepseek 排第一、flash 排第一、providerOrder 同步、不改入参', () => {
   const live = {
     config: {
+      providerOrder: ['agnes-id', 'deepseek-id'],
       providerConfigRules: {
         providerRules: [
-          { providerName: 'agnes', config: { modelOrder: ['a'] } },
+          { providerId: 'agnes-id', providerName: 'agnes', config: { modelOrder: ['a'] } },
           {
+            providerId: 'deepseek-id',
             providerName: 'deepseek',
             config: { personalModelIds: ['deepseek-v4', 'deepseek-v4-flash'], modelOrder: ['deepseek-v4', 'deepseek-v4-flash'] },
           },
@@ -164,9 +166,16 @@ check('buildBridgeProviderConfig：deepseek 排第一、flash 排第一、不改
   assert.equal(rules[1].providerName, 'agnes')
   assert.deepEqual(rules[0].config.personalModelIds, ['deepseek-v4-flash', 'deepseek-v4'])
   assert.deepEqual(rules[0].config.modelOrder, ['deepseek-v4-flash', 'deepseek-v4'])
+  // CLI 认 providerOrder：deepseek 必须排第一，否则会落回 agnes 免费通道
+  assert.deepEqual(out.config.providerOrder, ['deepseek-id', 'agnes-id'])
   // 入参没被改
   assert.equal(live.config.providerConfigRules.providerRules[0].providerName, 'agnes')
   assert.deepEqual(live.config.providerConfigRules.providerRules[1].config.modelOrder, ['deepseek-v4', 'deepseek-v4-flash'])
+  assert.deepEqual(live.config.providerOrder, ['agnes-id', 'deepseek-id'])
+  // 没有 providerOrder 时按规则补全
+  const noOrder = JSON.parse(JSON.stringify(live))
+  delete noOrder.config.providerOrder
+  assert.deepEqual(buildBridgeProviderConfig(noOrder).config.providerOrder, ['deepseek-id', 'agnes-id'])
   // 没规则 -> null
   assert.equal(buildBridgeProviderConfig({}), null)
 })

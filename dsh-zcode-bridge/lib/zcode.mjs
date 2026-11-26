@@ -254,6 +254,14 @@ export function buildBridgeProviderConfig(live) {
       }
     }
   }
+  // CLI 选默认 provider 认的是 providerOrder，不是 providerRules 的顺序。
+  // 不把它一起提前，就会落回 agnes 免费通道（429 限流 / 500 get_channel_failed）。
+  if (ds && ds.providerId) {
+    const ids = pr.providerRules.map((r) => r && r.providerId).filter(Boolean)
+    const order = Array.isArray(copy.config.providerOrder) ? copy.config.providerOrder : []
+    const merged = order.concat(ids.filter((id) => !order.includes(id)))
+    copy.config.providerOrder = [ds.providerId].concat(merged.filter((id) => id !== ds.providerId))
+  }
   return copy
 }
 
