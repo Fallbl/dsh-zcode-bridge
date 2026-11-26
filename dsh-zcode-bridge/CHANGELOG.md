@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.3.2 — 2026-11-26
+
+- 兼容新的模型 id：`deepseek-flash`（旧版是 `deepseek-v4-flash`）。0.3.1 只认旧名，
+  结果 `providerOrder` 修好了、但 flash 没被提到第一位。现在两个 id 都认。
+- 测试补一条「新版 id」用例（仍 13 项）。
+
 ## 0.3.1 — 2026-11-26
 
 修 `zcode_ask` 落到 agnes 免费通道（429 / 500 get_channel_failed）的问题：

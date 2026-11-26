@@ -1,6 +1,6 @@
 {
   "name": "dsh-zcode-bridge",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "type": "module",
   "description": "DSH ⇄ ZCode 桥：给 DSH 会话一个 zcode_ask 工具，问本机 ZCode 一句话拿回回答；自动发现 ZCode 位置，无需手工配置路径。附 zcode_status 体检与 zcode_refresh 配置同步。",

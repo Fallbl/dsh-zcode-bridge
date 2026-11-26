@@ -247,10 +247,13 @@ export function buildBridgeProviderConfig(live) {
   pr.providerRules = pr.providerRules.filter(isDeepSeek).concat(pr.providerRules.filter((r) => !isDeepSeek(r)))
   const ds = pr.providerRules[0]
   if (ds && ds.config) {
+    // 模型 id 各版本不一样：新版是 deepseek-flash，旧版是 deepseek-v4-flash，两个都认。
+    const flashIds = ['deepseek-flash', 'deepseek-v4-flash']
     for (const k of ['personalModelIds', 'modelOrder']) {
       const ms = Array.isArray(ds.config[k]) ? ds.config[k] : []
-      if (ms.includes('deepseek-v4-flash')) {
-        ds.config[k] = ['deepseek-v4-flash'].concat(ms.filter((m) => m !== 'deepseek-v4-flash'))
+      const flash = ms.find((m) => flashIds.includes(m))
+      if (flash) {
+        ds.config[k] = [flash].concat(ms.filter((m) => m !== flash))
       }
     }
   }

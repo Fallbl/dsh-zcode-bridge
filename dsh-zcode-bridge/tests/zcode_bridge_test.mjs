@@ -178,6 +178,21 @@ check('buildBridgeProviderConfig：deepseek 排第一、flash 排第一、provid
   assert.deepEqual(buildBridgeProviderConfig(noOrder).config.providerOrder, ['deepseek-id', 'agnes-id'])
   // 没规则 -> null
   assert.equal(buildBridgeProviderConfig({}), null)
+  // 新版模型 id 是 deepseek-flash（没有 v4 前缀），也要能提到第一
+  const newId = {
+    config: {
+      providerConfigRules: {
+        providerRules: [
+          { providerId: 'agnes-id', providerName: 'agnes' },
+          { providerId: 'ds-id', providerName: 'deepseek', config: { modelOrder: ['deepseek-v4-pro', 'deepseek-flash'] } },
+        ],
+      },
+    },
+  }
+  assert.deepEqual(buildBridgeProviderConfig(newId).config.providerConfigRules.providerRules[0].config.modelOrder, [
+    'deepseek-flash',
+    'deepseek-v4-pro',
+  ])
 })
 
 await checkAsync('writeBridgeProviderConfig：从活配置写桥配置', async () => {
